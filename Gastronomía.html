@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Europa - Destinos Turísticos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Europa</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="Playas.html">Playas</a></li>
+                    <li><a href="Gastronomía.html">Gastronomía</a></li>
+                    <li><a href="Cultura.html">Cultura</a></li>
+                    <li><a href="Lugares Turísticos.html">Lugares Turísticos</a></li>
+                    <li><a href="Aerolineas top.html">Aerolineas</a></li>
+                    <li><a href="Equipo.html">Equipo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Gastronomía Mundial</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                La gastronomía turística permite conocer la cultura y las tradiciones de cada país a través de sus sabores. Cada destino ofrece platillos típicos preparados con ingredientes únicos que hacen de cada experiencia algo especial.
+México, Tacos al pastor, famosos por su sabor tradicional y delicioso.
+Italia, Pizza napolitana, destaca por su masa suave y artesanal.
+Japón, Sushi, combina pescado fresco con arroz preparado.
+España, Paella valenciana, reconocida por sus sabores mediterráneos.
+Estados Unidos, Hamburguesa americana, popular por su sabor y variedad.
+Perú, Ceviche peruano, destaca por su frescura y sabor cítrico.
+            </p>
+
+            <div class="carousel">
+  <div class="slides fade">
+    <img src="https://lastaquerias.com/wp-content/uploads/2022/11/tacos-pastor-gaacc26fa8_1920-1440x1440.jpg" alt="tacos 1">
+  </div>
+  <div class="slides fade">
+    <img src="https://st3.idealista.it/news/archivie/styles/amp_1200x675_16_9/public/2022-10/media/image/aurelien-lemasson-theobald-x00czbt4dfk-unsplash.jpg?VersionId=WC87TGR04fEsJ3LSiPmluKIPJoC6.XwP&itok=bLz9s9I8" alt="pizza 2">
+  </div>
+  <div class="slides fade">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUeeh0dGaCPLV_FK8GOHDIbrPfGVsT-8orSwKQ37dqcHyDQV6qq7WtJep9&s=10" alt="Sushi 3">
+  </div>
+  <div class="slides fade">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOINfeMGlMR0EG6VooxV_iTceXCUUraUwTejmegpMu_cZ8VDcRimY_RaCF&s=10" alt="Paella 4">
+  </div>
+  <div class="slides fade">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQthKo9mehI0QQ71x-yU9SyAeZ9XU0QIpKDGyWKWwsR0n0B8o3-RT0RNAA&s=10" alt="Ceviche 5">
+  </div>
+
+  <!-- Controles -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<!-- Puntos indicadores -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+</div>
+
+<script>
+let slideIndex = 0;
+let slideTimer;
+
+function showSlides() {
+  const slides = document.getElementsByClassName("slides");
+  const dots = document.getElementsByClassName("dot");
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active-dot", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active-dot";
+  slideTimer = setTimeout(showSlides, 4000); // cada 4 segundos
+}
+
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+document.addEventListener("DOMContentLoaded", showSlides);
+</script>
+
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Destinos Turísticos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
